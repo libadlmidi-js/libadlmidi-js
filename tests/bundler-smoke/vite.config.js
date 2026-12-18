@@ -5,7 +5,7 @@ export default defineConfig({
     build: {
         // Build as a library to test import handling
         lib: {
-            entry: resolve(__dirname, 'src/index.js'),
+            entry: resolve(import.meta.dirname, 'src/index.js'),
             formats: ['es'],
             fileName: 'bundle'
         },
