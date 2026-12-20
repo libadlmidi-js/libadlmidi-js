@@ -36,6 +36,10 @@ export const Emulator = Object.freeze({
     NUKED_OPL3_LLE: 10,
     /** Nuked OPL2 Lite - Lightweight OPL2 emulation for AdLib-era music */
     NUKED_OPL2_LITE: 11,
+    /** Nuked CQM - Creative CQM OPL3 clone emulator */
+    NUKED_CQM: 12,
+    /** DosBox OPL2 - DosBox emulator running in OPL2 mode */
+    DOSBOX_OPL2: 13,
 });
 
 /**
