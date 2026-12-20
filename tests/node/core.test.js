@@ -586,6 +586,19 @@ describe('AdlMidiCore Emulator Switching', () => {
         expect(result).toBe(true);
         expect(synth.getEmulatorName()).toContain('Nuked OPL2 Lite');
     });
+
+    it('should switch to Nuked CQM emulator', () => {
+        const result = synth.switchEmulator(12); // ADLMIDI_EMU_NUKED_CQM
+        expect(result).toBe(true);
+        expect(synth.getEmulatorName()).toContain('Nuked CQM');
+    });
+
+    it('should switch to DosBox OPL2 emulator', () => {
+        const result = synth.switchEmulator(13); // ADLMIDI_EMU_DOSBOX_OPL2
+        expect(result).toBe(true);
+        expect(synth.getEmulatorName()).toContain('DOSBox');
+        expect(synth.getEmulatorName()).toContain('OPL2');
+    });
 });
 
 describe('AdlMidiCore Bank Management', () => {

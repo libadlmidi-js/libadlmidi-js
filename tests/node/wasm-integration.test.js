@@ -281,6 +281,35 @@ describe('WASM Emulator Switching (light profile)', () => {
         Module._adl_close(synth);
     });
 
+    it('should switch to Nuked CQM emulator', () => {
+        const synth = Module._adl_init(44100);
+
+        const NUKED_CQM = 12;  // ADLMIDI_EMU_NUKED_CQM
+        const result = Module._adl_switchEmulator(synth, NUKED_CQM);
+        expect(result).toBe(0);  // 0 = success
+
+        const namePtr = Module._adl_chipEmulatorName(synth);
+        const name = Module.UTF8ToString(namePtr);
+        expect(name).toContain('Nuked CQM');
+
+        Module._adl_close(synth);
+    });
+
+    it('should switch to DosBox OPL2 emulator', () => {
+        const synth = Module._adl_init(44100);
+
+        const DOSBOX_OPL2 = 13;  // ADLMIDI_EMU_DOSBOX_OPL2
+        const result = Module._adl_switchEmulator(synth, DOSBOX_OPL2);
+        expect(result).toBe(0);  // 0 = success
+
+        const namePtr = Module._adl_chipEmulatorName(synth);
+        const name = Module.UTF8ToString(namePtr);
+        expect(name).toContain('DOSBox');
+        expect(name).toContain('OPL2');
+
+        Module._adl_close(synth);
+    });
+
     it('should fail to switch to unavailable emulator (Opal not in light profile)', () => {
         const synth = Module._adl_init(44100);
 
