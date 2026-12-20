@@ -27,12 +27,15 @@ function parseUpstreamVersion() {
     const major = header.match(/^#define\s+ADLMIDI_VERSION_MAJOR\s+(\d+)/m)?.[1];
     const minor = header.match(/^#define\s+ADLMIDI_VERSION_MINOR\s+(\d+)/m)?.[1];
     const patch = header.match(/^#define\s+ADLMIDI_VERSION_PATCHLEVEL\s+(\d+)/m)?.[1];
+    const tweak = header.match(/^#define\s+ADLMIDI_VERSION_TWEAK\s+(\d+)/m)?.[1];
 
     if (!major || !minor || !patch) {
         throw new Error(`Failed to parse ADLMIDI_VERSION from ${HEADER_PATH}`);
     }
 
-    return `${major}.${minor}.${patch}`;
+    return tweak && tweak !== '0'
+        ? `${major}.${minor}.${patch}.${tweak}`
+        : `${major}.${minor}.${patch}`;
 }
 
 function getSubmoduleCommit() {
